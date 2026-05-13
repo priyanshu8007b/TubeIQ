@@ -1,4 +1,4 @@
-\# 🎬 TubeIQ-AI Q\&A for YouTube Videos
+\# 🧠 TubeIQ — AI Q\&A for YouTube Videos
 
 
 
@@ -52,59 +52,59 @@
 
 ```
 
-┌────────────────── INGESTION PIPELINE ──────────────────┐
+┌────────────── INGESTION PIPELINE ──────────────┐
 
-│  YouTube URL                                           │
+│  YouTube URL                                   │
 
-│      ↓                                                 │
+│      ↓                                         │
 
-│  yt-dlp → audio.mp3                                   │
+│  yt-dlp → audio.mp3                            │
 
-│      ↓                                                 │
+│      ↓                                         │
 
-│  faster-whisper → segments (with timestamps)          │
+│  faster-whisper → segments (with timestamps)   │
 
-│      ↓                                                 │
+│      ↓                                         │
 
-│  Chunk merger (3 segs → \~15s context)                 │
+│  Chunk merger (3 segs → \~15s context)          │
 
-│      ↓                                                 │
+│      ↓                                         │
 
-│  sentence-transformers (all-MiniLM-L6-v2)             │
+│  sentence-transformers (all-MiniLM-L6-v2)      │
 
-│      ↓                                                 │
+│      ↓                                         │
 
-│  ChromaDB (cosine similarity, persistent)             │
+│  ChromaDB (cosine similarity, persistent)      │
 
-└────────────────────────────────────────────────────────┘
+└────────────────────────────────────────────────┘
 
 
 
-┌──────────────────── RAG QUERY FLOW ────────────────────┐
+┌──────────────── RAG QUERY FLOW ────────────────┐
 
-│  User question → Input Guardrails                     │
+│  User question → Input Guardrails              │
 
-│      ↓                                                 │
+│      ↓                                         │
 
-│  embed(question) → ChromaDB.query(top-5)              │
+│  embed(question) → ChromaDB.query(top-5)       │
 
-│      ↓                                                 │
+│      ↓                                         │
 
-│  Build prompt with cited context                      │
+│  Build prompt with cited context               │
 
-│      ↓                                                 │
+│      ↓                                         │
 
-│  Groq Llama-3.1-8b-instant (streaming)                │
+│  Groq Llama-3.1-8b-instant (streaming)         │
 
-│      ↓                                                 │
+│      ↓                                         │
 
-│  Output Guardrails → Grounding Score                  │
+│  Output Guardrails → Grounding Score           │
 
-│      ↓                                                 │
+│      ↓                                         │
 
-│  SSE stream → React UI                                │
+│  SSE stream → React UI                         │
 
-└────────────────────────────────────────────────────────┘
+└────────────────────────────────────────────────┘
 
 ```
 
@@ -162,6 +162,8 @@
 
 \### 1. Backend Setup
 
+
+
 ```bash
 
 cd backend
@@ -191,6 +193,8 @@ uvicorn api:app --reload --port 8000
 
 
 \### 2. Frontend Setup
+
+
 
 ```bash
 
@@ -242,7 +246,7 @@ Every answer is scored for \*\*grounding\*\* in source chunks:
 
 
 
-```python
+```
 
 grounding\_score = |words\_in\_answer ∩ words\_in\_sources| / |meaningful\_words\_in\_answer|
 
@@ -252,7 +256,7 @@ grounding\_score = |words\_in\_answer ∩ words\_in\_sources| / |meaningful\_wor
 
 \- 🟢 \*\*HIGH\*\* (≥70%): Strongly grounded
 
-\- 🟡 \*\*MEDIUM\*\* (40-70%): Partially grounded
+\- 🟡 \*\*MEDIUM\*\* (40–70%): Partially grounded
 
 \- 🔴 \*\*LOW\*\* (<40%): Likely hallucination → flagged in UI
 
@@ -318,7 +322,7 @@ grounding\_score = |words\_in\_answer ∩ words\_in\_sources| / |meaningful\_wor
 
 ```
 
-youtube-insights-ai/
+TubeIQ/
 
 ├── backend/
 
@@ -372,6 +376,48 @@ youtube-insights-ai/
 
 
 
+
+
+\## 🖼️ Screenshots
+
+
+
+\### Main Interface
+
+!\[TubeIQ Home](screenshots/hero.png)
+
+
+
+\### Q\&A with Confidence Score \& Timestamped Citations
+
+!\[Q\&A Demo](screenshots/qa-demo.png)
+
+
+
+\### Guardrails Blocking Prompt Injection (Frontend)
+
+!\[Guardrails Frontend](screenshots/guardrails-frontend.png)
+
+
+
+\### Backend API (Swagger Auto-Generated)
+
+!\[Swagger API](screenshots/swagger-api.png)
+
+
+
+\### Backend Guardrails Tests
+
+!\[Guardrails Terminal](screenshots/guardrails-terminal.png)
+
+
+
+\---
+
+
+
+
+
 \## 📜 License
 
 
@@ -384,5 +430,5 @@ MIT
 
 
 
-\*\*Built by \[Your Name]\*\* | \[LinkedIn](https://linkedin.com/in/your-handle) | \[Portfolio](https://your-site.com)
+\*\*Built by Priyanshu\*\* | \[GitHub](https://github.com/priyanshu8007b)
 

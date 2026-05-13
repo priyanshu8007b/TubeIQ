@@ -430,5 +430,5 @@ MIT
 
 
 
-\*\*Built by Priyanshu\*\* | \[GitHub](https://github.com/priyanshu8007b)
+\*\*Built by Priyanshu\*\* |  \[GitHub]  (https://github.com/priyanshu8007b)
 

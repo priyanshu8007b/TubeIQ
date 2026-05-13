@@ -376,45 +376,37 @@ TubeIQ/
 
 
 
-
-
 \## 🖼️ Screenshots
 
 
 
 \### Main Interface
 
-!\[TubeIQ Home](screenshots/hero.png)
+!\[TubeIQ Home](https://raw.githubusercontent.com/priyanshu8007b/TubeIQ/main/screenshots/hero.png)
 
 
 
 \### Q\&A with Confidence Score \& Timestamped Citations
 
-!\[Q\&A Demo](screenshots/qa-demo.png)
+!\[Q\&A Demo](https://raw.githubusercontent.com/priyanshu8007b/TubeIQ/main/screenshots/qa-demo.png)
 
 
 
 \### Guardrails Blocking Prompt Injection (Frontend)
 
-!\[Guardrails Frontend](screenshots/guardrails-frontend.png)
+!\[Guardrails Frontend](https://raw.githubusercontent.com/priyanshu8007b/TubeIQ/main/screenshots/guardrails-frontend.png)
 
 
 
 \### Backend API (Swagger Auto-Generated)
 
-!\[Swagger API](screenshots/swagger-api.png)
+!\[Swagger API](https://raw.githubusercontent.com/priyanshu8007b/TubeIQ/main/screenshots/swagger-api.png)
 
 
 
 \### Backend Guardrails Tests
 
-!\[Guardrails Terminal](screenshots/guardrails-terminal.png)
-
-
-
-\---
-
-
+!\[Guardrails Terminal](https://raw.githubusercontent.com/priyanshu8007b/TubeIQ/main/screenshots/guardrails-terminal.png)
 
 
 
